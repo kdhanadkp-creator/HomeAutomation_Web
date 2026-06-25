@@ -53,3 +53,50 @@ function relayOFF(relay)
         alert(error);
     });
 }
+
+// =========================
+// LOGIN FUNCTION
+// =========================
+
+function login() {
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    firebase.auth().signInWithEmailAndPassword(email, password)
+    .then((userCredential) => {
+
+        alert("Login Successful");
+
+        document.getElementById("loginPage").style.display = "none";
+
+        document.getElementById("homePage").style.display = "block";
+
+    })
+    .catch((error) => {
+
+        alert(error.message);
+
+    });
+
+}
+
+// =========================
+// KEEP USER LOGGED IN
+// =========================
+
+firebase.auth().onAuthStateChanged(function(user) {
+
+    if (user) {
+
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("homePage").style.display = "block";
+
+    } else {
+
+        document.getElementById("loginPage").style.display = "block";
+        document.getElementById("homePage").style.display = "none";
+
+    }
+
+});

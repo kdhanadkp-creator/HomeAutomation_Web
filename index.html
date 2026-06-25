@@ -11,12 +11,35 @@
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 
 </head>
 
 <body>
 
-<div class="container">
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="container">
+
+    <h1>🔐 Login</h1>
+
+    <div class="card">
+
+        <input type="email" id="email" placeholder="Enter Email">
+
+        <br><br>
+
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <br><br>
+
+        <button onclick="login()">Login</button>
+
+    </div>
+
+</div>
+
+<div id="homePage" class="container" style="display:none;">
 
 <h1>🏠 Home Automation</h1>
 
