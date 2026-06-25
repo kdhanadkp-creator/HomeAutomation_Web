@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ESP32 Home Automation</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏠 Home Automation</h1>
+
+<div class="card">
+<h2>Relay 1</h2>
+
+<button onclick="relayON(1)">ON</button>
+
+<button onclick="relayOFF(1)">OFF</button>
+
+</div>
+
+<div class="card">
+
+<h2>Relay 2</h2>
+
+<button onclick="relayON(2)">ON</button>
+
+<button onclick="relayOFF(2)">OFF</button>
+
+</div>
+
+<div class="card">
+
+<h2>Relay 3</h2>
+
+<button onclick="relayON(3)">ON</button>
+
+<button onclick="relayOFF(3)">OFF</button>
+
+</div>
+
+<div class="card">
+
+<h2>Relay 4</h2>
+
+<button onclick="relayON(4)">ON</button>
+
+<button onclick="relayOFF(4)">OFF</button>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
