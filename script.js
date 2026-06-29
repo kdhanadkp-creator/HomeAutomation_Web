@@ -1,62 +1,43 @@
-// Firebase Configuration
+// ==========================================
+// SmartNest - Firebase Script
+// ==========================================
+
+// ---------- Firebase Configuration ----------
 
 const firebaseConfig = {
 
-    apiKey: "AIzaSyBEAnbJBkSIX2njVO6BtoPTA--Oc4jDLzc",
+  apiKey: "AIzaSyBEAnbJBkSIX2njVO6BtoPTA--Oc4jDLzc",
 
-    authDomain: "homeautomation-46e65.firebaseapp.com",
+  authDomain: "homeautomation-46e65.firebaseapp.com",
 
-    databaseURL: "https://homeautomation-46e65-default-rtdb.europe-west1.firebasedatabase.app",
+  databaseURL: "https://homeautomation-46e65-default-rtdb.europe-west1.firebasedatabase.app",
 
-    projectId: "homeautomation-46e65",
+  projectId: "homeautomation-46e65",
 
-    storageBucket: "homeautomation-46e65.firebasestorage.app",
+  storageBucket: "homeautomation-46e65.firebasestorage.app",
 
-    messagingSenderId: "1040508540505",
+  messagingSenderId: "1040508540505",
 
-    appId: "1:1040508540505:web:bd1929285d2147b1c88348"
+  appId: "1:1040508540505:web:bd1929285d2147b1c88348"
 
 };
 
 // Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 
+// Database
 const database = firebase.database();
+// ==========================================
+// ESP32 Heartbeat Variables
+// ==========================================
 
-// Relay ON
-function relayON(relay)
-{
-    console.log("Relay", relay, "ON button pressed");
+let lastHeartbeat = 0;
 
-    database.ref("relay/relay" + relay).set(1)
-    .then(() => {
-        console.log("Relay", relay, "updated to 1");
-        alert("Relay " + relay + " ON");
-    })
-    .catch((error) => {
-        console.log(error);
-        alert(error);
-    });
-}
+let lastHeartbeatTime = Date.now();
 
-function relayOFF(relay)
-{
-    console.log("Relay", relay, "OFF button pressed");
-
-    database.ref("relay/relay" + relay).set(0)
-    .then(() => {
-        console.log("Relay", relay, "updated to 0");
-        alert("Relay " + relay + " OFF");
-    })
-    .catch((error) => {
-        console.log(error);
-        alert(error);
-    });
-}
-
-// =========================
-// LOGIN FUNCTION
-// =========================
+// ==========================================
+// LOGIN
+// ==========================================
 
 function login() {
 
@@ -64,15 +45,13 @@ function login() {
     const password = document.getElementById("password").value;
 
     firebase.auth().signInWithEmailAndPassword(email, password)
-    .then((userCredential) => {
 
-        alert("Login Successful");
+    .then(() => {
 
-        document.getElementById("loginPage").style.display = "none";
-
-        document.getElementById("homePage").style.display = "block";
+        console.log("Welcome to SmartNest");
 
     })
+
     .catch((error) => {
 
         alert(error.message);
@@ -81,22 +60,225 @@ function login() {
 
 }
 
-// =========================
-// KEEP USER LOGGED IN
-// =========================
+// ==========================================
+// LOGOUT
+// ==========================================
 
-firebase.auth().onAuthStateChanged(function(user) {
+function logout(){
 
-    if (user) {
+    firebase.auth().signOut();
 
-        document.getElementById("loginPage").style.display = "none";
-        document.getElementById("homePage").style.display = "block";
+}
 
-    } else {
+// ==========================================
+// CHECK LOGIN
+// ==========================================
 
-        document.getElementById("loginPage").style.display = "block";
-        document.getElementById("homePage").style.display = "none";
+firebase.auth().onAuthStateChanged(function(user){
+
+    if(user){
+
+        document.getElementById("loginPage").style.display="none";
+
+        document.getElementById("homePage").style.display="block";
+
+        startListener();
+
+    }
+
+    else{
+
+        document.getElementById("loginPage").style.display="flex";
+
+        document.getElementById("homePage").style.display="none";
 
     }
 
 });
+
+// ==========================================
+// TOGGLE RELAY
+// ==========================================
+
+function toggleRelay(relay,state){
+
+    database.ref("relay/relay"+relay).set(state ? 1 : 0);
+
+}
+
+// ==========================================
+// FIREBASE LISTENER
+// ==========================================
+
+function startListener(){
+
+// Relay Listener
+
+database.ref("relay").on("value",function(snapshot){
+
+if(snapshot.exists()){
+
+let data=snapshot.val();
+
+updateCard(1,data.relay1);
+
+updateCard(2,data.relay2);
+
+updateCard(3,data.relay3);
+
+updateCard(4,data.relay4);
+
+}
+
+});
+
+
+// Heartbeat Listener
+
+database.ref("status/heartbeat").on("value",function(snapshot){
+
+if(snapshot.exists()){
+
+let hb=snapshot.val();
+
+if(hb!=lastHeartbeat){
+
+lastHeartbeat=hb;
+
+lastHeartbeatTime=Date.now();
+
+}
+
+}
+
+});
+
+}
+
+
+// ==========================================
+// UPDATE CARD UI
+// ==========================================
+
+function updateCard(relay,value){
+
+let sw=document.getElementById("relay"+relay);
+
+let status=document.getElementById("status"+relay);
+
+let card=document.getElementById("card"+relay);
+
+let icon=document.getElementById("icon"+relay);
+
+if(sw){
+
+sw.checked=(value==1);
+
+}
+
+if(value==1){
+
+status.innerHTML="🟢 ON";
+
+status.classList.remove("off");
+
+status.classList.add("on");
+
+if(card){
+
+card.classList.add("active-card");
+
+}
+
+if(icon){
+
+icon.classList.add("active-icon");
+
+}
+
+}
+
+else{
+
+status.innerHTML="🔴 OFF";
+
+status.classList.remove("on");
+
+status.classList.add("off");
+
+if(card){
+
+card.classList.remove("active-card");
+
+}
+
+if(icon){
+
+icon.classList.remove("active-icon");
+
+}
+
+}
+
+// Update Dashboard
+updateDashboard();
+
+}
+
+// ==========================================
+// DASHBOARD UPDATE
+// ==========================================
+
+function updateDashboard(){
+
+let total = 4;
+
+let on = 0;
+
+for(let i=1;i<=4;i++){
+
+let sw=document.getElementById("relay"+i);
+
+if(sw && sw.checked){
+
+on++;
+
+}
+
+}
+
+document.getElementById("totalDevices").innerHTML = total;
+
+document.getElementById("devicesON").innerHTML = on;
+
+document.getElementById("devicesOFF").innerHTML = total-on;
+
+document.getElementById("espStatus").innerHTML = "🟢 ONLINE";
+
+}
+// ==========================================
+// ESP32 ONLINE/OFFLINE CHECK
+// ==========================================
+
+setInterval(function(){
+
+let diff = Date.now() - lastHeartbeatTime;
+
+let esp = document.getElementById("espStatus");
+
+if(diff < 10000){
+
+esp.innerHTML="🟢 ONLINE";
+
+esp.style.color="#22c55e";
+
+}
+else{
+
+esp.innerHTML="🔴 OFFLINE";
+
+esp.style.color="#ef4444";
+
+}
+
+},1000);

@@ -3,88 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ESP32 Home Automation</title>
-
+<title>SmartNest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
-
-<!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 </head>
-
 <body>
+<section id="loginPage" class="login-page">
+<div class="login-card">
+<div class="brand"><i class="fas fa-house"></i><h1>SmartNest</h1><p>Smart Home Automation</p></div>
+<div class="input-group"><label>Email</label><input id="email" type="email" placeholder="Enter Email"></div>
+<div class="input-group"><label>Password</label><input id="password" type="password" placeholder="Enter Password"></div>
+<button class="login-btn" onclick="login()"><i class="fas fa-right-to-bracket"></i> Login</button>
+</div>
+</section>
 
-<!-- LOGIN PAGE -->
+<section id="homePage" style="display:none;">
+<header class="topbar">
+<div class="logo"><i class="fas fa-house"></i><div><h2>SmartNest</h2><p>Living Room</p></div></div>
+<button class="logout-btn" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
+</header>
 
-<div id="loginPage" class="container">
+<section class="welcome">
 
-    <h1>🔐 Login</h1>
+<h1>Welcome, Dhanad 👋</h1>
 
-    <div class="card">
+<p>Control your Living Room devices from anywhere.</p>
 
-        <input type="email" id="email" placeholder="Enter Email">
+<div class="dashboard-cards">
 
-        <br><br>
-
-        <input type="password" id="password" placeholder="Enter Password">
-
-        <br><br>
-
-        <button onclick="login()">Login</button>
-
-    </div>
-
+<div class="dash-card">
+<h3>Total Devices</h3>
+<h2 id="totalDevices">4</h2>
 </div>
 
-<div id="homePage" class="container" style="display:none;">
-
-<h1>🏠 Home Automation</h1>
-
-<div class="card">
-<h2>Relay 1</h2>
-
-<button onclick="relayON(1)">ON</button>
-
-<button onclick="relayOFF(1)">OFF</button>
-
+<div class="dash-card">
+<h3>Devices ON</h3>
+<h2 id="devicesON">0</h2>
 </div>
 
-<div class="card">
-
-<h2>Relay 2</h2>
-
-<button onclick="relayON(2)">ON</button>
-
-<button onclick="relayOFF(2)">OFF</button>
-
+<div class="dash-card">
+<h3>Devices OFF</h3>
+<h2 id="devicesOFF">4</h2>
 </div>
 
-<div class="card">
-
-<h2>Relay 3</h2>
-
-<button onclick="relayON(3)">ON</button>
-
-<button onclick="relayOFF(3)">OFF</button>
-
-</div>
-
-<div class="card">
-
-<h2>Relay 4</h2>
-
-<button onclick="relayON(4)">ON</button>
-
-<button onclick="relayOFF(4)">OFF</button>
-
+<div class="dash-card">
+<h3>ESP32 Status</h3>
+<h2 id="espStatus">🟢 ONLINE</h2>
 </div>
 
 </div>
+
+</section>
+
+<section class="room">
+<h2><i class="fas fa-couch"></i> Living Room</h2>
+
+<div class="devices">
+
+<div class="device-card" id="card1">
+<div class="device-head">
+<div class="icon" id="icon1"><i class="fas fa-lightbulb"></i></div>
+<div><h3>Light</h3><p>Status: <span id="status1" class="status off">OFF</span></p></div>
+</div>
+<label class="switch"><input id="relay1" type="checkbox" onchange="toggleRelay(1,this.checked)"><span class="slider"></span></label>
+</div>
+
+<div class="device-card" id="card2">
+<div class="device-head">
+<div class="icon" id="icon2"><i class="fas fa-fan"></i></div>
+<div><h3>Fan</h3><p>Status: <span id="status2" class="status off">OFF</span></p></div>
+</div>
+<label class="switch"><input id="relay2" type="checkbox" onchange="toggleRelay(2,this.checked)"><span class="slider"></span></label>
+</div>
+
+<div class="device-card" id="card3">
+<div class="device-head">
+<div class="icon" id="icon3"><i class="fas fa-tv"></i></div>
+<div><h3>TV</h3><p>Status: <span id="status3" class="status off">OFF</span></p></div>
+</div>
+<label class="switch"><input id="relay3" type="checkbox" onchange="toggleRelay(3,this.checked)"><span class="slider"></span></label>
+</div>
+
+<div class="device-card" id="card4">
+<div class="device-head">
+<div class="icon" id="icon4"><i class="fas fa-plug"></i></div>
+<div><h3>Socket</h3><p>Status: <span id="status4" class="status off">OFF</span></p></div>
+</div>
+<label class="switch"><input id="relay4" type="checkbox" onchange="toggleRelay(4,this.checked)"><span class="slider"></span></label>
+</div>
+
+</div>
+</section>
+</section>
 
 <script src="script.js"></script>
-
 </body>
 </html>
