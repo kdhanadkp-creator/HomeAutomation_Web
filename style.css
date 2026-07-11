@@ -1,7 +1,6 @@
 /* ==========================================================================
-   SMARTNEST MAIN SYSTEM DASHBOARD STYLESHEET
+   1. ROOT VARIABLES
    ========================================================================== */
-
 :root {
     --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
     --glass-bg: rgba(255, 255, 255, 0.03);
@@ -11,6 +10,7 @@
     
     --text-primary: #f8fafc;
     --text-muted: #94a3b8;
+    --text-secondary: #cbd5e1;
     
     --accent-indigo: #6366f1;
     --accent-purple: #a855f7;
@@ -20,8 +20,14 @@
     --font-family: 'Poppins', sans-serif;
     --card-radius: 24px;
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Responsive Content Box Constraints */
+    --container-width: 100%;
 }
 
+/* ==========================================================================
+   2. GLOBAL STYLES
+   ========================================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -36,6 +42,13 @@ body {
     color: var(--text-primary);
     min-height: 100vh;
     overflow-x: hidden;
+    width: 100vw;
+    animation: fadeInPage 0.45s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 /* Glass UI Elements Base System */
@@ -48,8 +61,23 @@ body {
     transition: var(--transition-smooth);
 }
 
+.premium-blur {
+    border-radius: 20px !important;
+    backdrop-filter: blur(28px) !important;
+    -webkit-backdrop-filter: blur(28px) !important;
+}
+
+/* Centralized App Wrapper Grid Container */
+.page-container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 16px;
+    transition: var(--transition-smooth);
+}
+
 /* ==========================================================================
-   MODULE 2 — SPLASH SCREEN LAYOUTS
+   3. SPLASH SCREEN
    ========================================================================== */
 .splash-screen {
     position: fixed;
@@ -66,6 +94,7 @@ body {
 
 .splash-content {
     text-align: center;
+    padding: 20px;
 }
 
 .logo-circle {
@@ -98,7 +127,6 @@ body {
     margin-bottom: 30px;
 }
 
-/* Processing Progress Bar Spinners */
 .loader {
     width: 32px;
     height: 32px;
@@ -115,14 +143,15 @@ body {
 }
 
 /* ==========================================================================
-   MODULE 3 — LOGIN INTERFACE PANELS
+   4. LOGIN PAGE
    ========================================================================== */
 .login-page {
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 24px;
+    width: 100%;
 }
 
 .login-card {
@@ -238,39 +267,22 @@ body {
     transform: scale(0.98);
 }
 
-/* Input Shake Animations */
-.shake {
-    animation: shakeAnim 0.4s ease-in-out;
-}
-
-@keyframes shakeAnim {
-    0%, 100% { transform: translateX(0); }
-    20%, 60% { transform: translateX(-6px); }
-    40%, 80% { transform: translateX(6px); }
-}
-
 /* ==========================================================================
-   MODULE 4 — APP DASHBOARD TOP NAVIGATION HOOKS
+   5. TOP BAR
    ========================================================================== */
-.home-page {
-    padding: 85px 20px 30px;
-    max-width: 600px;
-    margin: 0 auto;
-}
-
 .top-bar {
     position: fixed;
     top: 0;
     left: 50%;
     transform: translateX(-50%);
     width: 100%;
-    max-width: 600px;
+    max-width: var(--container-width);
     height: 70px;
-    padding: 0 20px;
+    padding: 0 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(15, 23, 42, 0.8);
+    background: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-glass);
@@ -281,6 +293,19 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+.room-identity-wrapper {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+#deviceID {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
 }
 
 .logo-circle.small {
@@ -320,14 +345,22 @@ body {
 }
 
 /* ==========================================================================
-   MODULE 5 — PROFILE CARD VIEWS
+   6. HOME DASHBOARD & 11. ROOM PAGE
    ========================================================================== */
+.home-page, #roomPage {
+    padding: 90px 16px 30px;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    transition: var(--transition-smooth);
+}
+
 .greeting-section {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .greeting-card {
-    padding: 25px;
+    padding: 24px;
     background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
     border-color: rgba(99, 102, 241, 0.1);
 }
@@ -336,82 +369,41 @@ body {
     font-size: 0.85rem;
     color: var(--text-muted);
     font-weight: 500;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .greeting-card h1 {
     font-size: 1.4rem;
     font-weight: 400;
     color: var(--text-muted);
-    line-height: 1.2;
+    line-height: 1.3;
 }
 
 .greeting-card h2 {
-    font-size: 2rem;
+    font-size: 1.9rem;
     font-weight: 700;
     color: white;
-    line-height: 1.2;
+    line-height: 1.3;
 }
 
-/* ==========================================================================
-   MODULE 6 & MODULE 8 — HOME STATUS PANELS
-   ========================================================================== */
-.home-status {
-    margin-bottom: 25px;
-}
-
-.status-card {
-    padding: 22px;
-}
-
-.status-card h3 {
-    font-size: 0.9rem;
-    color: var(--text-muted);
+.section-title {
+    font-size: 1rem;
     font-weight: 500;
-    margin-bottom: 18px;
-}
-
-.status-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 15px;
-}
-
-.status-item:last-child {
-    margin-bottom: 0;
-}
-
-.status-icon {
-    width: 44px;
-    height: 44px;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.1rem;
-}
-
-.status-info-wrapper h2 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.2;
-}
-
-.status-info-wrapper p {
-    font-size: 0.8rem;
     color: var(--text-muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 /* ==========================================================================
-   MODULE 7 — DISTRIBUTED DYNAMIC ROOM TILES
+   7. ROOM CARDS GRID
    ========================================================================== */
 .rooms-section {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
 }
 
 .room-card {
@@ -420,7 +412,7 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 145px;
+    height: 150px;
 }
 
 .room-header {
@@ -480,7 +472,6 @@ body {
     margin-top: 4px;
 }
 
-/* Online/Offline Variable Glow States */
 .room-card.online {
     border-color: var(--border-glow);
     box-shadow: 0 10px 20px rgba(99, 102, 241, 0.03);
@@ -508,56 +499,103 @@ body {
 }
 
 /* ==========================================================================
-   MODULE 9 — SYSTEM SUMMARY GRID LAYOUTS
+   8. SUMMARY CARDS & HOME STATUS
    ========================================================================== */
-.section-title {
-    font-size: 1rem;
-    font-weight: 500;
+.home-status {
+    margin-bottom: 32px;
+}
+
+.status-card {
+    padding: 24px;
+}
+
+.status-card h3 {
+    font-size: 0.9rem;
     color: var(--text-muted);
-    margin-bottom: 15px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.status-item {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.status-item:last-child {
+    margin-bottom: 0;
+}
+
+.status-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+}
+
+.status-info-wrapper h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.status-info-wrapper p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
 }
 
 .summary-section {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
 }
 
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
 }
 
 .summary-card {
-    padding: 15px 10px;
+    padding: 16px 12px;
     text-align: center;
 }
 
 .summary-card i {
-    font-size: 1rem;
+    font-size: 1.1rem;
     color: var(--accent-indigo);
     margin-bottom: 8px;
 }
 
 .summary-card h3 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 600;
     line-height: 1.2;
 }
 
 .summary-card p {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     margin-top: 2px;
 }
 
+.summary-divider {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 0.65rem;
+    letter-spacing: -1px;
+    margin: 4px 0;
+    user-select: none;
+    text-align: center;
+}
+
 /* ==========================================================================
-   MODULE 10 — MACRO RUNTIME EXECUTION PANELS
+   9. QUICK ACTIONS
    ========================================================================== */
 .quick-actions {
-    margin-bottom: 10px;
+    margin-bottom: 24px;
 }
 
 .action-grid {
@@ -580,6 +618,7 @@ body {
     align-items: center;
     gap: 12px;
     transition: var(--transition-smooth);
+    width: 100%;
 }
 
 .action-btn i {
@@ -593,7 +632,7 @@ body {
 }
 
 /* ==========================================================================
-   MODULE 5 & MODULE 11 — NAVIGATION SIDEBAR SLIDERS & TAP EFFECTS
+   10. SIDEBAR MENU
    ========================================================================== */
 .side-menu {
     position: fixed;
@@ -689,132 +728,15 @@ body {
     pointer-events: auto;
 }
 
-/* Mobile Click Ripple Animations */
-.ripple-target {
-    position: relative;
-    overflow: hidden;
-}
-
-.ripple {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
-    transform: scale(0);
-    animation: rippleEffect 0.55s linear;
-    pointer-events: none;
-}
-
-@keyframes rippleEffect {
-    to {
-        transform: scale(4);
-        opacity: 0;
-    }
-}
-
 /* ==========================================================================
-   MODULE 12 — SKELETON PLACEHOLDER LOADING FRAMES
+   12. DEVICE CARDS SYSTEM
    ========================================================================== */
-.skeleton {
-    position: relative;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.02) !important;
-    border-color: rgba(255, 255, 255, 0.03) !important;
-    pointer-events: none;
-}
-
-.skeleton * {
-    visibility: hidden !important;
-}
-
-.skeleton::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, 
-        rgba(255, 255, 255, 0) 0%, 
-        rgba(255, 255, 255, 0.03) 50%, 
-        rgba(255, 255, 255, 0) 100%
-    );
-    animation: placeholderShimmer 1.5s infinite;
-}
-
-@keyframes placeholderShimmer {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-}
-
-/* ==========================================================================
-   MODULE 14 — TOAST NOTIFICATION STYLING
-   ========================================================================== */
-.toast-container {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10000;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    pointer-events: none;
-    width: 90%;
-    max-width: 350px;
-}
-
-.toast {
-    background: rgba(30, 41, 59, 0.9);
-    color: #f8fafc;
-    padding: 12px 20px;
-    border-radius: 12px;
-    font-family: var(--font-family);
-    font-size: 0.9rem;
-    text-align: center;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--border-glass);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    opacity: 0;
-    transform: translateY(20px);
-}
-
-.toast.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-/* ==========================================================================
-   PREMIUM GLASS DASHBOARD ENHANCEMENTS
-   ========================================================================== */
-
-/* Enhanced identity font structures */
-.room-identity-wrapper {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-#deviceID {
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-}
-
-/* 20px Border Radius & Deep Backing Reflections */
-.premium-blur {
-    border-radius: 20px !important;
-    backdrop-filter: blur(28px) !important;
-    -webkit-backdrop-filter: blur(28px) !important;
-}
-
-/* Premium Device Layout Customizations */
 .device-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     margin-top: 5px;
+    margin-bottom: 24px;
 }
 
 .premium-card {
@@ -826,13 +748,6 @@ body {
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.04);
     cursor: pointer;
-}
-
-/* Premium Hover Translations */
-.premium-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.45);
 }
 
 .device-header {
@@ -855,6 +770,11 @@ body {
     transition: var(--transition-smooth);
 }
 
+.appliance-name {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
 .appliance-status-label {
     font-size: 0.8rem;
     font-weight: 600;
@@ -863,7 +783,7 @@ body {
     transition: var(--transition-smooth);
 }
 
-/* Dynamic State: High Contrast Active High Glowing Classes */
+/* Dynamic Appliance Active States */
 .premium-card.state-on {
     background: rgba(16, 185, 129, 0.06);
     border-color: rgba(16, 185, 129, 0.35);
@@ -881,7 +801,9 @@ body {
     text-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
 }
 
-/* Custom UI Inline Switches alignment */
+/* ==========================================================================
+   13. TOGGLE SWITCH COMPLETE DEFINITION
+   ========================================================================== */
 .switch {
     position: relative;
     display: inline-block;
@@ -923,33 +845,147 @@ input:checked + .slider {
 input:checked + .slider:before {
     transform: translateX(18px);
 }
+
 /* ==========================================================================
-   SMARTNEST PREMIUM MOTION & KINETIC INTERACTIVES
+   14. RESPONSIVE DESIGN BREAKPOINTS (PHASE 11A UPGRADE)
    ========================================================================== */
 
-/* Smooth view entry animations when a page loads */
-body {
-    animation: fadeInPage 0.45s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
+/* 📱 Small & Standard Phones (320px - 480px) */
+@media (max-width: 480px) {
+    :root {
+        --card-radius: 18px;
+    }
+    .page-container {
+        padding: 0 12px;
+    }
+    .greeting-card {
+        padding: 18px;
+    }
+    .greeting-card h2 {
+        font-size: 1.6rem;
+    }
+    .rooms-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .device-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .premium-card {
+        padding: 14px;
+        height: 135px;
+    }
 }
 
+/* 📱 Large / Wide Screens Phones (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    :root {
+        --container-width: 540px;
+    }
+    .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .rooms-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 💻 Tablets (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    :root {
+        --container-width: 768px;
+    }
+    .summary-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .rooms-section { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .device-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .action-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* 🖥️ Laptops & Professional Desktops (1025px+) */
+@media (min-width: 1025px) {
+    :root {
+        --container-width: 1000px;
+    }
+    .summary-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .rooms-section { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .device-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .action-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+
+/* Ultra High-End Layout Balance */
+@media (min-width: 1440px) {
+    :root {
+        --container-width: 1200px;
+    }
+    .rooms-section { grid-template-columns: repeat(3, 1fr); }
+    .device-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ==========================================================================
+   15. ANIMATIONS & MICRO-INTERACTIONS
+   ========================================================================== */
 @keyframes fadeInPage {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Dynamic counter changes indicator */
-.animated-counter {
-    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease;
+.ripple-target {
+    position: relative;
+    overflow: hidden;
 }
 
-/* Subtle physical scaling click response (Haptic-style feeling) */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(0);
+    animation: rippleEffect 0.55s linear;
+    pointer-events: none;
+}
+
+@keyframes rippleEffect {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-color: rgba(255, 255, 255, 0.03) !important;
+    pointer-events: none;
+}
+
+.skeleton * {
+    visibility: hidden !important;
+}
+
+.skeleton::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0) 0%, 
+        rgba(255, 255, 255, 0.03) 50%, 
+        rgba(255, 255, 255, 0) 100%
+    );
+    animation: placeholderShimmer 1.5s infinite;
+}
+
+@keyframes placeholderShimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
 .premium-card:active {
     transform: scale(0.97) translateY(-2px) !important;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2) !important;
     transition: transform 0.1s ease;
 }
 
-/* Soft ambient breathing pulse for appliances toggled to ON */
 .premium-card.state-on {
     animation: ambientGlowPulse 3.5s ease-in-out infinite alternate;
 }
@@ -964,11 +1000,43 @@ body {
         box-shadow: 0 8px 36px 4px rgba(16, 185, 129, 0.25), inset 0 0 16px rgba(16, 185, 129, 0.1);
     }
 }
-.summary-divider {
-    color: rgba(255, 255, 255, 0.15);
-    font-size: 0.65rem;
-    letter-spacing: -1px;
-    margin: 4px 0;
-    user-select: none;
+
+.animated-counter {
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease;
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    width: 90%;
+    max-width: 350px;
+}
+
+.toast {
+    background: rgba(30, 41, 59, 0.9);
+    color: #f8fafc;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-family: var(--font-family);
+    font-size: 0.9rem;
     text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
 }
