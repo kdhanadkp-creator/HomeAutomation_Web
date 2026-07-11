@@ -1,107 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SmartNest</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="style.css">
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartNest</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 </head>
+
 <body>
-<section id="loginPage" class="login-page">
-<div class="login-card">
-<div class="brand"><i class="fas fa-house"></i><h1>SmartNest</h1><p>Smart Home Automation</p></div>
-<div class="input-group"><label>Email</label><input id="email" type="email" placeholder="Enter Email"></div>
-<div class="input-group"><label>Password</label><input id="password" type="password" placeholder="Enter Password"></div>
-<button class="login-btn" onclick="login()"><i class="fas fa-right-to-bracket"></i> Login</button>
-</div>
-</section>
 
-<section id="homePage" style="display:none;">
-<header class="topbar">
-<div class="logo"><i class="fas fa-house"></i><div><h2>SmartNest</h2><p>Living Room</p></div></div>
-<button class="logout-btn" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
-</header>
+    <section id="splashScreen" class="splash-screen">
+        <div class="splash-content">
+            <div class="logo-circle">
+                <i class="fas fa-house"></i>
+            </div>
+            <h1>SmartNest</h1>
+            <p>Smart Home Automation</p>
+            <div class="loader"></div>
+        </div>
+    </section>
 
-<section class="welcome">
+    <section id="loginPage" class="login-page" style="display: none;">
+        <div class="login-card glass-shine">
+            <div class="login-logo">
+                <div class="logo-circle">
+                    <i class="fas fa-house"></i>
+                </div>
+                <h1>SmartNest</h1>
+                <p>Smart Home Automation</p>
+            </div>
 
-<h1>Welcome, Dhanad 👋</h1>
+            <div class="login-title">
+                <h2>Welcome Back 👋</h2>
+                <span>Sign in to control your smart home</span>
+            </div>
 
-<p>Control your Living Room devices from anywhere.</p>
+            <div class="input-group">
+                <label>Email</label>
+                <div class="input-box">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter your email">
+                </div>
+            </div>
 
-<div class="dashboard-cards">
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-box">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <button type="button" id="togglePasswordButton" class="show-password" onclick="togglePassword()">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
 
-<div class="dash-card">
-<h3>Total Devices</h3>
-<h2 id="totalDevices">4</h2>
-</div>
+            <button id="loginButton" class="login-btn ripple-target" onclick="login()">
+                <i class="fas fa-right-to-bracket"></i> Login
+            </button>
+        </div>
+    </section>
 
-<div class="dash-card">
-<h3>Devices ON</h3>
-<h2 id="devicesON">0</h2>
-</div>
+    <section id="homePage" class="home-page" style="display: none;">
 
-<div class="dash-card">
-<h3>Devices OFF</h3>
-<h2 id="devicesOFF">4</h2>
-</div>
+        <header class="top-bar">
+            <div class="top-logo">
+                <div class="logo-circle small">
+                    <i class="fas fa-house"></i>
+                </div>
+                <h2>SmartNest</h2>
+            </div>
+            <button id="menuButton" class="menu-btn ripple-target" onclick="openMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
 
-<div class="dash-card">
-<h3>ESP32 Status</h3>
-<h2 id="espStatus">🟢 ONLINE</h2>
-</div>
+        <section class="greeting-section">
+            <div class="greeting-card glass-shine">
+                <h3 id="greetingText">☀️ Good Morning</h3>
+                <h1>Welcome back,</h1>
+                <h2 id="userName">User</h2>
+            </div>
+        </section>
 
-</div>
+        <section class="home-status">
+            <div class="status-card glass-shine">
+                <h3>🏡 Home Status</h3>
+                
+                <div class="status-item">
+                    <span class="status-icon">🟢</span>
+                    <div class="status-info-wrapper">
+                        <h2 id="roomsOnline">0</h2>
+                        <p>Rooms Online</p>
+                    </div>
+                </div>
+                
+                <div class="status-item">
+                    <span class="status-icon">💡</span>
+                    <div class="status-info-wrapper">
+                        <h2 id="devicesOn">0</h2>
+                        <p>Devices ON</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-</section>
+        <section class="rooms-section">
+            <div class="room-card ripple-target glass-shine offline" id="room-ESP32-01" onclick="openRoom('ESP32-01')">
+                <div class="room-header">
+                    <div class="room-title">
+                        <span class="room-icon">🛋</span>
+                        <h3>Living Room</h3>
+                    </div>
+                    <i class="fas fa-arrow-right room-arrow"></i>
+                </div>
+                <div class="room-status">
+                    <span class="status-dot"></span>
+                    <span id="text-ESP32-01" class="room-state">Offline</span>
+                </div>
+                <div class="room-devices">
+                    💡 <span id="devices-ESP32-01">0</span> / 4 Devices ON
+                </div>
+            </div>
+            
+            <div class="room-card ripple-target glass-shine offline" id="room-ESP32-02" onclick="openRoom('ESP32-02')">
+                <div class="room-header">
+                    <div class="room-title">
+                        <span class="room-icon">🛏</span>
+                        <h3>Bedroom</h3>
+                    </div>
+                    <i class="fas fa-arrow-right room-arrow"></i>
+                </div>
+                <div class="room-status">
+                    <span class="status-dot"></span>
+                    <span id="text-ESP32-02" class="room-state">Offline</span>
+                </div>
+                <div class="room-devices">
+                    💡 <span id="devices-ESP32-02">0</span> / 4 Devices ON
+                </div>
+            </div>
 
-<section class="room">
-<h2><i class="fas fa-couch"></i> Living Room</h2>
+            <div class="room-card ripple-target glass-shine offline" id="room-ESP32-03" onclick="openRoom('ESP32-03')">
+                <div class="room-header">
+                    <div class="room-title">
+                        <span class="room-icon">🍳</span>
+                        <h3>Kitchen</h3>
+                    </div>
+                    <i class="fas fa-arrow-right room-arrow"></i>
+                </div>
+                <div class="room-status">
+                    <span class="status-dot"></span>
+                    <span id="text-ESP32-03" class="room-state">Offline</span>
+                </div>
+                <div class="room-devices">
+                    💡 <span id="devices-ESP32-03">0</span> / 4 Devices ON
+                </div>
+            </div>
 
-<div class="devices">
+            <div class="room-card ripple-target glass-shine offline" id="room-ESP32-04" onclick="openRoom('ESP32-04')">
+                <div class="room-header">
+                    <div class="room-title">
+                        <span class="room-icon">🚿</span>
+                        <h3>Bathroom</h3>
+                    </div>
+                    <i class="fas fa-arrow-right room-arrow"></i>
+                </div>
+                <div class="room-status">
+                    <span class="status-dot"></span>
+                    <span id="text-ESP32-04" class="room-state">Offline</span>
+                </div>
+                <div class="room-devices">
+                    💡 <span id="devices-ESP32-04">0</span> / 4 Devices ON
+                </div>
+            </div>
+        </section>
 
-<div class="device-card" id="card1">
-<div class="device-head">
-<div class="icon" id="icon1"><i class="fas fa-lightbulb"></i></div>
-<div><h3>Light</h3><p>Status: <span id="status1" class="status off">OFF</span></p></div>
-</div>
-<label class="switch"><input id="relay1" type="checkbox" onchange="toggleRelay(1,this.checked)"><span class="slider"></span></label>
-</div>
+        <section class="summary-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-pie"></i> Home Summary
+            </h2>
+            <div class="summary-grid">
+                <div class="summary-card glass-shine">
+                    <i class="fas fa-home"></i>
+                    <h3 id="totalRooms">4</h3>
+                    <p>Total Rooms</p>
+                </div>
+                <div class="summary-card glass-shine">
+                    <i class="fas fa-wifi"></i>
+                    <h3 id="onlineRooms">0</h3>
+                    <p>Online Rooms</p>
+                </div>
+                <div class="summary-card glass-shine">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3 id="totalOnDevices">0</h3>
+                    <p>Devices ON</p>
+                </div>
+                <div class="summary-card glass-shine">
+                    <i class="fas fa-plug"></i>
+                    <h3 id="totalDevices">16</h3>
+                    <p>Total Devices</p>
+                </div>
+            </div>
+        </section>
 
-<div class="device-card" id="card2">
-<div class="device-head">
-<div class="icon" id="icon2"><i class="fas fa-fan"></i></div>
-<div><h3>Fan</h3><p>Status: <span id="status2" class="status off">OFF</span></p></div>
-</div>
-<label class="switch"><input id="relay2" type="checkbox" onchange="toggleRelay(2,this.checked)"><span class="slider"></span></label>
-</div>
+        <section class="quick-actions">
+            <h2 class="section-title">
+                <i class="fas fa-bolt"></i> Quick Actions
+            </h2>
+            <div class="action-grid">
+                <button id="allLightsOff" class="action-btn ripple-target">
+                    <i class="fas fa-lightbulb"></i> All Lights OFF
+                </button>
+                <button id="allDevicesOff" class="action-btn ripple-target">
+                    <i class="fas fa-power-off"></i> All Devices OFF
+                </button>
+                <button id="homeMode" class="action-btn ripple-target">
+                    <i class="fas fa-house"></i> Home Mode
+                </button>
+                <button id="awayMode" class="action-btn ripple-target">
+                    <i class="fas fa-person-walking-luggage"></i> Away Mode
+                </button>
+            </div>
+        </section>
 
-<div class="device-card" id="card3">
-<div class="device-head">
-<div class="icon" id="icon3"><i class="fas fa-tv"></i></div>
-<div><h3>TV</h3><p>Status: <span id="status3" class="status off">OFF</span></p></div>
-</div>
-<label class="switch"><input id="relay3" type="checkbox" onchange="toggleRelay(3,this.checked)"><span class="slider"></span></label>
-</div>
+    </section>
 
-<div class="device-card" id="card4">
-<div class="device-head">
-<div class="icon" id="icon4"><i class="fas fa-plug"></i></div>
-<div><h3>Socket</h3><p>Status: <span id="status4" class="status off">OFF</span></p></div>
-</div>
-<label class="switch"><input id="relay4" type="checkbox" onchange="toggleRelay(4,this.checked)"><span class="slider"></span></label>
-</div>
+    <aside id="sideMenu" class="side-menu">
+        <div class="menu-header">
+            <h2>SmartNest</h2>
+            <button id="closeMenuButton" class="close-menu ripple-target" onclick="closeMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="menu-items">
+            <a href="#" class="ripple-target"><i class="fas fa-user"></i> My Profile</a>
+            <a href="#" class="ripple-target"><i class="fas fa-gear"></i> Settings</a>
+            <a href="#" class="ripple-target"><i class="fas fa-circle-info"></i> About SmartNest</a>
+            <a href="#" class="ripple-target" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </aside>
 
-</div>
-</section>
-</section>
+    <div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
